@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- sitemap.xml — «Стол и ложка».
+     Домен подставлен сборкой из site_config.DOMAIN.
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://evgenixtenebrum-dot.github.io/stol-i-lozhka/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://evgenixtenebrum-dot.github.io/stol-i-lozhka/recipes.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://evgenixtenebrum-dot.github.io/stol-i-lozhka/about.html</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://evgenixtenebrum-dot.github.io/stol-i-lozhka/rubrika/zavtrak.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://evgenixtenebrum-dot.github.io/stol-i-lozhka/rubrika/obed.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://evgenixtenebrum-dot.github.io/stol-i-lozhka/rubrika/uzhin.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://evgenixtenebrum-dot.github.io/stol-i-lozhka/rubrika/napitki.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://evgenixtenebrum-dot.github.io/stol-i-lozhka/rubrika/vypechka.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://evgenixtenebrum-dot.github.io/stol-i-lozhka/rubrika/desert.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://evgenixtenebrum-dot.github.io/stol-i-lozhka/podborka/uzhin-za-20-minut.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://evgenixtenebrum-dot.github.io/stol-i-lozhka/podborka/byudzhetno.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://evgenixtenebrum-dot.github.io/stol-i-lozhka/podborka/detskoe.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://evgenixtenebrum-dot.github.io/stol-i-lozhka/podborka/bez-sahara.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://evgenixtenebrum-dot.github.io/stol-i-lozhka/recipe/a1.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://evgenixtenebrum-dot.github.io/stol-i-lozhka/recipe/a2.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://evgenixtenebrum-dot.github.io/stol-i-lozhka/recipe/a3.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://evgenixtenebrum-dot.github.io/stol-i-lozhka/recipe/a4.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://evgenixtenebrum-dot.github.io/stol-i-lozhka/recipe/a5.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://evgenixtenebrum-dot.github.io/stol-i-lozhka/recipe/a6.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://evgenixtenebrum-dot.github.io/stol-i-lozhka/recipe/a7.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://evgenixtenebrum-dot.github.io/stol-i-lozhka/recipe/a8.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+</urlset>
