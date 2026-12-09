@@ -561,23 +561,41 @@ html.cook-mode-active{scroll-behavior:smooth}
 .nav-toggle{display:none}
 @media (max-width:820px){
   .top-in{gap:var(--sp-2);padding:var(--sp-2) var(--sp-3)}
-  .top-in{flex-wrap:nowrap}
-  .nav-toggle{order:1}
-  .top-actions{order:2}
+  .top-in{flex-wrap:wrap;align-items:center}
+  .brand{flex:1 1 auto;min-width:0}
+  .brand #siteName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nav-toggle{order:1;margin-left:auto}
+  .top-actions{order:2;margin-left:var(--sp-1)}
   .nav{order:3}
-  .nav{width:100%;margin-left:0;display:none;flex-direction:column;align-items:stretch;
-    gap:0;padding:var(--sp-1) 0 var(--sp-2);order:3;flex-basis:100%}
+  .nav{position:static;width:100%;min-width:0;flex:1 0 100%;flex-basis:100%;margin-left:0;display:none;box-sizing:border-box;flex-direction:column;align-items:stretch;
+    gap:0;padding:var(--sp-1) 0 var(--sp-2);order:3;flex-basis:100%;
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--sp-3);
+    box-shadow:0 10px 26px rgba(0,0,0,.28);z-index:45;max-height:calc(100vh - 90px);overflow:auto}
   .nav.open{display:flex}
-  .nav a{white-space:nowrap;padding:var(--sp-2) var(--sp-3);font-size:.95rem;border-radius:var(--sp-2)}
+  .nav a{white-space:nowrap;padding:var(--sp-2) var(--sp-3);font-size:.95rem;border-radius:var(--sp-2);width:100%;box-sizing:border-box}
+  .nav:not(.open){opacity:0;pointer-events:none}
+  .nav.open{animation:navDrop .16s ease-out;opacity:1;pointer-events:auto}
+  @keyframes navDrop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
   .nav-toggle{display:inline-flex;flex:0 0 auto}
-  .top-actions{display:flex;align-items:center;gap:var(--sp-1);margin-left:var(--sp-2);order:-1}
-  .user-drop{left:0;right:auto;max-width:calc(100vw - 1.4rem);white-space:normal;flex-wrap:wrap;align-items:flex-start;box-sizing:border-box}
+  .top-actions{display:flex;align-items:center;gap:var(--sp-1);margin-left:var(--sp-1);order:2;flex:0 0 auto}
+  .user-drop{left:auto;right:0;top:calc(100% + var(--sp-1));max-width:calc(100vw - 1.4rem);white-space:normal;flex-wrap:wrap;align-items:flex-start;box-sizing:border-box}
   .nav-actions{display:flex;align-items:center;gap:var(--sp-1);margin-left:auto}
   .voice-panel{max-height:60vh;overflow:auto}
   .row-actions .btn{min-height:36px;height:auto;padding:var(--sp-1) var(--sp-3)}
 }
-@media (max-width:520px){
+@media (max-width:560px){
   .nav-actions .btn-sm span.lbl,.top-actions .btn-sm span.lbl{display:none}
+  .top-actions #authArea{display:none}
+  .top-in{gap:var(--sp-1);padding:var(--sp-2)}
+  .brand{flex:1 1 auto;min-width:0;font-size:1.05rem}
+  .brand #siteName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+  .brand-mark{width:28px;height:28px;flex:0 0 28px}
+  .top-actions{gap:2px;margin-left:var(--sp-1)}
+  .nav-toggle{margin-left:0}
+  .nav{padding:var(--sp-1) var(--sp-2) var(--sp-2)!important}
+  .nav a{padding-left:var(--sp-3)!important;padding-right:var(--sp-3)!important}
+  .nav .nav-auth{display:flex!important;flex-direction:column;gap:var(--sp-1);padding:var(--sp-1) var(--sp-3) 0;border-top:1px solid var(--line);margin-top:var(--sp-1)}
+  .nav .nav-auth .btn{width:100%;justify-content:center}
   .hero{padding:var(--sp-5) var(--sp-3) var(--sp-3)}
   section.block{padding:var(--sp-4) var(--sp-3)}
 }
@@ -634,7 +652,7 @@ html.cook-mode-active{scroll-behavior:smooth}
 <header class="top">
   <div class="top-in">
     <a class="brand" href="#/" data-route="home"><span class="brand-mark" aria-hidden="true"><svg class="ic ic-20" aria-hidden="true"><use href="#ic-star"/></svg></span><span id="siteName">Стол и ложка</span></a>
-    <button class="nav-toggle ic-only" id="navToggle" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="МеЃы"><svg class="ic ic-20" aria-hidden="true"><use href="#ic-menu"/></svg></button>
+    <button class="nav-toggle ic-only" id="navToggle" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="Меню"><svg class="ic ic-20" aria-hidden="true"><use href="#ic-menu"/></svg></button>
     <nav class="nav" aria-label="Разделы сайта" id="mainNav">
       <a id="navHome" href="#/" data-route="home">Главная</a>
       <a id="navRecipes" href="#recipes" data-route="recipes">Рецепты</a>
@@ -642,6 +660,7 @@ html.cook-mode-active{scroll-behavior:smooth}
       <a id="navPlanner" href="#planner" data-route="planner">Меню недели</a>
       <a id="navBook" href="#cookbook" data-route="cookbook">Книга</a>
       <a id="navAbout" href="#about" data-route="about">О блоге</a>
+      <div class="nav-auth" id="navAuth" hidden></div>
     </nav>
       <div class="top-actions">
         <button class="ic-only" id="themeBtn" type="button" aria-pressed="false" aria-label="Переключить тёмную тему" title="Тема"><svg class="ic ic-20" id="themeIcon" aria-hidden="true"><use href="#ic-moon"/></svg></button>
@@ -4886,7 +4905,7 @@ html.cook-mode-active{scroll-behavior:smooth}
 
 <footer>
   <div class="foot">
-    <div>В© <span id="year">2026</span> Стол и ложка. Демонстрационный сайт.</div>
+    <div>&copy; <span id="year">2026</span> Стол и ложка. Демонстрационный сайт.</div>
     <div>Домашние рецепты, честные заметки и никакой ресторанной суеты.</div>
   </div>
 </footer>
@@ -5506,7 +5525,7 @@ html.cook-mode-active{scroll-behavior:smooth}
     var drop = document.getElementById("userDrop");
     var ub = document.getElementById("userBtn");
     if (u){
-      auth.innerHTML = "";
+      auth.innerHTML = ""; var navA0 = document.getElementById("navAuth"); if (navA0){ navA0.innerHTML = ""; navA0.hidden = true; navA0.style.display = "none"; }
       if (menu) menu.dataset.shown = "true";
       if (ub) ub.hidden = false;
       if (drop){
@@ -5532,8 +5551,11 @@ html.cook-mode-active{scroll-behavior:smooth}
       if (menu) menu.dataset.shown = "false";
       if (ub) ub.hidden = true;
       if (drop){ drop.hidden = true; drop.innerHTML = ""; }
-      auth.innerHTML = '<a class="btn btn-sm" href="#register?mode=login" data-route="register">Войти</a>' +
+      var navA = document.getElementById("navAuth");
+      var authHtml = '<a class="btn btn-sm" href="#register?mode=login" data-route="register">Войти</a>' +
         ' <a class="btn btn-sm btn-primary" href="#register" data-route="register">Регистрация</a>';
+      if (navA){ navA.innerHTML = authHtml; navA.hidden = false; navA.style.display = "flex"; }
+      auth.innerHTML = authHtml;
     }
     var pending = pendingCount();
     var badge = document.getElementById("pendingBadge");
@@ -9668,7 +9690,7 @@ html.cook-mode-active{scroll-behavior:smooth}
   window.addEventListener("hashchange", function(){ stopSpeaking(); stopListening(); state.form = state.form && state.form.id !== "new" ? state.form : null; render(); });
 
   /* ---------- service worker (PWA) + обновления ---------- */
-  var APP_VERSION = "stol-i-lozhka-v41";
+  var APP_VERSION = "stol-i-lozhka-v42";
 
   /* ---------- конфиг монетизации ---------- */
   /* false — слот рекламы скрыт и не занимает места; true — разметка оживает.
