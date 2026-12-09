@@ -86,7 +86,9 @@ input,select,textarea{font:inherit}
 .update-bar .btn-ghost:hover{background:rgba(255,255,255,.18);color:#fff}
 .user-chip .badge{margin-left:.1rem}
 
-.hero{max-width:1100px;margin:auto;padding:clamp(1.6rem,4vw,3.4rem) 20px 1.2rem;display:grid;grid-template-columns:1.3fr .9fr;gap:2rem;align-items:center}
+.hero{max-width:var(--wrap);margin:0 auto;padding:0;display:grid;box-sizing:border-box;grid-template-columns:1.3fr .9fr;gap:2rem;align-items:center;padding:0}
+.hero > *{min-width:0}
+.hero{padding-top:clamp(1.6rem,4vw,3.4rem);padding-bottom:1.2rem}
 .hero h1{font-size:clamp(1.9rem,4.6vw,3.2rem);line-height:1.12;letter-spacing:0}
 .hero p{color:var(--muted);max-width:48ch;font-size:1.05rem}
 .hero-art{aspect-ratio:4/3;border-radius:24px;background:
@@ -101,11 +103,11 @@ input,select,textarea{font:inherit}
 .hero-stats span{font-size:.85rem;color:var(--muted)}
 .row-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
 
-.container{max-width:1100px;margin:0 auto;padding:0 20px}
+.container{max-width:var(--wrap);margin:0 auto;padding:0 20px;box-sizing:border-box}
 section.block + section.block{padding-top:clamp(1.6rem,3.2vw,2.6rem)}
 section.block[style*="padding-top:0"]{padding-top:clamp(1.6rem,3.2vw,2.6rem)!important}
 .container-narrow{max-width:720px;margin:0 auto;padding:0 20px}
-.block{max-width:1100px;margin:0 auto;padding:clamp(1.6rem,3.2vw,2.6rem) 20px}
+.block{max-width:var(--wrap);margin:0 auto;padding:clamp(1.6rem,3.2vw,2.6rem) 20px}
 .block-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;margin-bottom:1.1rem;flex-wrap:wrap}
 .block-head p{margin:0;color:var(--muted)}
 .toolbar{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
@@ -115,6 +117,11 @@ section.block[style*="padding-top:0"]{padding-top:clamp(1.6rem,3.2vw,2.6rem)!imp
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 
 .grid{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+@media(min-width:1280px){:root:root{--wrap:1280px}}
+@media(min-width:1920px){:root:root{--wrap:1440px}}
+@media(min-width:1280px){.grid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}}
+@media(min-width:1920px){.grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}}
+@media(min-width:1280px){.sections-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .15s}
 .card:hover{transform:translateY(-2px)}
 .card{cursor:pointer;position:relative}
@@ -223,7 +230,7 @@ section.block[style*="padding-top:0"]{padding-top:clamp(1.6rem,3.2vw,2.6rem)!imp
 .subfield{margin:.6rem 0 0 .8rem;padding-left:.7rem;border-left:2px solid var(--line)}
 
 footer{border-top:1px solid var(--line);margin-top:2rem;background:var(--panel)}
-.foot{max-width:1100px;margin:auto;padding:1.6rem 20px;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:var(--muted);font-size:.88rem}
+.foot{max-width:var(--wrap);margin:auto;padding:1.6rem 20px;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:var(--muted);font-size:.88rem}
 
 .collection{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;color:inherit;box-shadow:var(--shadow)}
 .collection:hover{border-color:var(--accent);text-decoration:none}
@@ -242,7 +249,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;background:var(--panel)}
 .ref-link{color:inherit;text-decoration:underline;text-decoration-color:rgba(128,128,128,.5);text-underline-offset:2px}
 .ref-link:hover,.ref-link:focus-visible{text-decoration-color:currentColor}
 .about-earn{margin-top:2rem;border-top:1px solid var(--line);padding-top:1.2rem}
-.block > p,.block > ul,.block > ol,.block > h2,.block > h3{max-width:720px}
+.block > p,.block > ul,.block > ol,.block > h2,.block > h3{max-width:760px}
 .about-page p,.about-page li,.about-page h2,.about-earn p,.about-earn li,.about-earn h2{max-width:720px}
 .hero-title,.hero p{max-width:720px}
 .about-earn h2{font-size:1.2rem;margin:0 0 .6rem}
@@ -271,7 +278,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;background:var(--panel)}
   .cal-big{font-size:1.12rem}
   .cal-small{font-size:.79rem}
 }
-.story{max-width:720px}
+.story{max-width:760px}
 .story p{margin:.4em 0 .8em}
 .cook-grid{display:grid;grid-template-columns:340px 1fr;gap:1.6rem;align-items:start;margin-top:.6rem}
 @media(max-width:820px){.cook-grid{grid-template-columns:1fr;gap:1.2rem}}
@@ -429,7 +436,7 @@ body{background:var(--paper-grain),var(--bg);font-size:17px}
 .fail-card .fix{color:#3f5536;font-weight:600}
 .fail-card .quote{border-left:3px solid var(--accent-soft);padding-left:.8rem;color:var(--ink-soft);font-style:italic}
 .season{border-radius:16px;overflow:hidden;background:linear-gradient(150deg,#f4e6d2,#ece4d3);border:1px solid var(--line);
-  padding:1rem 1.1rem;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:1rem;align-items:start;margin:1.1rem 0;max-width:900px;box-sizing:border-box}
+  padding:1rem 1.1rem;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:1rem;align-items:start;margin:1.1rem calc(-1 * 20px);max-width:none;box-sizing:border-box;padding:1rem 20px}
 .season h2{margin:.05rem 0 .25rem;font-size:clamp(1.15rem,2.6vw,1.5rem)}
 .season p{margin:0;font-size:.9rem;color:var(--ink-soft)}
 .season .month{font-family:var(--sans);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:700}
@@ -454,11 +461,19 @@ body{background:var(--paper-grain),var(--bg);font-size:17px}
 .grandma .modern{font-size:.9rem;color:var(--ink-soft);border-top:1px dashed #e2cfb6;padding-top:.6rem;margin-top:.6rem}
 .grandma .modern b{color:var(--green)}
 html.cook-mode-active{scroll-behavior:smooth}
-.widgets{display:grid;grid-template-columns:1fr 1fr;gap:1rem;min-width:0;max-width:900px;margin:0;box-sizing:border-box}
+.widgets{display:grid;grid-template-columns:1fr 1fr;gap:1rem;min-width:0;max-width:none;margin:0 -20px;box-sizing:border-box}
 @media(max-width:900px){.widgets{grid-template-columns:1fr}}
 .widgets>*{min-width:0}
 @media(max-width:700px){.widgets{grid-template-columns:1fr}}
-.widget-card{display:flex;gap:.9rem;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1rem;min-width:0;box-sizing:border-box;overflow-wrap:anywhere}
+.widget-card{display:flex;gap:.9rem;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;min-width:0;box-sizing:border-box;overflow-wrap:anywhere}
+.widget-card{position:relative;overflow:hidden}
+.widget-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent)}
+.widget-card .widget-icon{width:40px;height:40px;flex:0 0 40px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:1.25rem}
+.season{position:relative}
+.season::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent)}
+.season .season-list a{position:relative;padding-left:2.6rem;min-height:44px;display:flex;flex-direction:column;justify-content:center}
+.season .season-list a::before{content:"";position:absolute;left:.55rem;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;background:var(--accent-soft) center/cover no-repeat;background-image:var(--mini)}
+
 .widget-icon{font-size:1.6rem;line-height:1}
 .widget-card b{font-family:var(--display);font-size:1.05rem}
 .widget-card p{margin:.2rem 0 .6rem}
@@ -556,7 +571,8 @@ html.cook-mode-active{scroll-behavior:smooth}
 .ic-only:hover{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
 .ic-only[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
 /* ---------- ритм: шаги кратны 4px ---------- */
-:root{--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;--sp-8:32px;--ctl-h:42px}
+:root{--wrap:1100px;
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;--sp-8:32px;--ctl-h:42px}
 .block-head h1,.block-head h2,.block-head h3{font-size:clamp(1.15rem,2.2vw,1.4rem);line-height:1.2;
   font-weight:600;margin:0}
 .block-head p{margin:var(--sp-1) 0 0}
@@ -7437,22 +7453,134 @@ html.cook-mode-active{scroll-behavior:smooth}
 
   function renderAdminTools(u){
     if (!can("moderate")) return "";
-    var drafts = state.content.articles.filter(function(a){ return a.status === "draft" || a.status === "pending"; });
-    var rows = state.content.articles.slice(0, 200).map(function(a){
+    var posts = state.content.articles;
+    var drafts = posts.filter(function(a){ return a.status === "draft"; });
+    var pending = posts.filter(function(a){ return a.status === "pending"; });
+    var back = listBackups();
+
+    var pendingRows = pending.length ? pending.map(function(a){
       return '<div class="admin-row"><span class="admin-row-t">' + esc(a.title) + '</span>' +
-        '<span class="badge st-' + esc(a.status) + '">' + esc(STATUS[a.status] || a.status) + '</span>' +
+        '<span class="muted">' + esc(a.authorName || 'без автора') + '</span>' +
         '<a class="btn btn-sm" href="#recipe/' + esc(a.id) + '" data-route="recipe">Открыть</a>' +
-        '<a class="btn btn-sm" href="#editor/' + esc(a.id) + '">Править</a></div>';
-    }).join("");
+        '<button class="btn btn-sm btn-primary" type="button" data-admin-approve="' + esc(a.id) + '">Опубликовать</button>' +
+        '<button class="btn btn-sm btn-danger" type="button" data-admin-reject="' + esc(a.id) + '">Отклонить</button></div>';
+    }).join("") : '<p class="muted">Заявок нет.</p>';
+
+    var draftRows = drafts.length ? drafts.map(function(a){
+      return '<div class="admin-row"><span class="admin-row-t">' + esc(a.title) + '</span>' +
+        '<span class="muted">' + esc(a.authorName || 'без автора') + '</span>' +
+        '<a class="btn btn-sm" href="#editor/' + esc(a.id) + '">Править</a>' +
+        '<button class="btn btn-sm" type="button" data-admin-publish="' + esc(a.id) + '">Опубликовать</button></div>';
+    }).join("") : '<p class="muted">Черновиков нет.</p>';
+
+    var backRows = back.length ? back.map(function(b){
+      return '<div class="admin-row"><span class="admin-row-t">' + esc(b.label) + '</span>' +
+        '<button class="btn btn-sm" type="button" data-admin-restore="' + esc(b.key) + '">Восстановить</button>' +
+        '<button class="btn btn-sm btn-ghost" type="button" data-admin-dropbackup="' + esc(b.key) + '">Удалить</button></div>';
+    }).join("") : '<p class="muted">Копий пока нет. Нажмите «Сделать копию».</p>';
+
     return '<section class="block" id="cab-tools"><div class="block-head"><div>' +
       '<h2>Служебное</h2><p>Только для администратора. Читатели этого блока не видят.</p></div></div>' +
+
+      '<h3 class="admin-sub">Редактор и сброс</h3>' +
       '<div class="cabinet-tools"><div class="editor-bar">' +
       '<button class="btn" id="resetBtn" type="button">Сбросить</button>' +
       '<button class="btn btn-primary" id="toggleEditor" type="button" aria-expanded="false" aria-controls="editorPanel">Редактировать сайт</button></div></div>' +
-      '<p class="muted admin-hint">Правки в редакторе живут в этом браузере. Чтобы опубликовать: <code>build.py</code> → <code>check.py</code> → <code>deploy.py</code> → <code>git push</code>.</p>' +
-      '<h3 class="admin-sub">Управление контентом</h3>' +
-      '<p class="muted">Черновиков и на проверке: ' + drafts.length + '. Всего статей: ' + state.content.articles.length + '.</p>' +
-      '<div class="admin-list">' + rows + '</div></section>';
+
+      '<h3 class="admin-sub">Данные сайта</h3>' +
+      '<div class="row-actions">' +
+      '<button class="btn" type="button" data-admin-export="1">Экспорт JSON</button>' +
+      '<button class="btn" type="button" data-admin-import="1">Импорт JSON</button>' +
+      '<input type="file" id="adminImportFile" accept="application/json,.json" hidden>' +
+      '<button class="btn" type="button" data-admin-backup="1">Сделать копию</button>' +
+      '<button class="btn btn-ghost" type="button" data-admin-copycmds="1">Скопировать команды</button>' +
+      '</div>' +
+      '<p class="muted admin-hint">Экспорт сохраняет статьи и настройки в файл — так данные переносятся на другое устройство. Копия хранится в этом браузере.</p>' +
+      '<div class="admin-list">' + backRows + '</div>' +
+
+      '<h3 class="admin-sub">Заявки на модерацию (' + pending.length + ')</h3>' +
+      '<div class="admin-list">' + pendingRows + '</div>' +
+
+      '<h3 class="admin-sub">Черновики (' + drafts.length + ')</h3>' +
+      '<div class="admin-list">' + draftRows + '</div>' +
+
+      '<h3 class="admin-sub">Все статьи (' + posts.length + ')</h3>' +
+      '<div class="admin-list">' + posts.slice(0, 200).map(function(a){
+        return '<div class="admin-row"><span class="admin-row-t">' + esc(a.title) + '</span>' +
+          '<span class="badge st-' + esc(a.status) + '">' + esc(STATUS[a.status] || a.status) + '</span>' +
+          '<a class="btn btn-sm" href="#recipe/' + esc(a.id) + '" data-route="recipe">Открыть</a>' +
+          '<a class="btn btn-sm" href="#editor/' + esc(a.id) + '">Править</a></div>';
+      }).join("") + '</div>' +
+      '<p class="muted admin-hint">Чтобы изменения стали публичными: <code>build.py</code> → <code>check.py</code> → <code>deploy.py</code> → <code>git push</code>.</p>' +
+      '</section>';
+  }
+
+  /* ---------- резервные копии ---------- */
+  var BACKUP_PREFIX = "stol-i-lozhka:backup:";
+
+  function listBackups(){
+    var out = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++){
+        var k = localStorage.key(i);
+        if (k && k.indexOf(BACKUP_PREFIX) === 0){
+          out.push({key: k, label: k.slice(BACKUP_PREFIX.length)});
+        }
+      }
+    } catch(e){}
+    return out.sort(function(a, b){ return a.label < b.label ? 1 : -1; }).slice(0, 12);
+  }
+
+  function makeBackup(){
+    var stamp = new Date().toLocaleString("ru-RU");
+    var payload = { at: new Date().toISOString(), content: state.content, users: state.users };
+    if (safeSet(BACKUP_PREFIX + stamp, JSON.stringify(payload))){
+      toast("Копия сохранена: " + stamp);
+      render();
+    } else {
+      toast("Не хватило места в хранилище");
+    }
+  }
+
+  function restoreBackup(key){
+    if (!window.confirm("Восстановить данные из этой копии? Текущие правки будут заменены.")) return;
+    var raw = safeGet(key);
+    if (!raw) { toast("Копия не читается"); return; }
+    try {
+      var d = JSON.parse(raw);
+      if (d.content) { state.content = d.content; saveContent(); }
+      if (d.users && d.users.length) { state.users = d.users; saveUsers(); }
+      toast("Восстановлено");
+      render();
+    } catch(e){ toast("Ошибка копии: " + e.message); }
+  }
+
+  function exportData(){
+    var payload = { exportedAt: new Date().toISOString(), site: "stol-i-lozhka", content: state.content, users: state.users };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], {type: "application/json"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "stol-i-lozhka-" + new Date().toISOString().slice(0, 10) + ".json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+    toast("Файл выгружен");
+  }
+
+  function importData(file){
+    var reader = new FileReader();
+    reader.onload = function(){
+      try {
+        var d = JSON.parse(String(reader.result));
+        var payload = d.content ? d : {content: d};
+        if (!payload.content || !Array.isArray(payload.content.articles)) throw new Error("нет массива articles");
+        state.content = payload.content;
+        saveContent();
+        if (payload.users && payload.users.length) { state.users = payload.users; saveUsers(); }
+        toast("Импорт выполнен");
+        render();
+      } catch(e){ toast("Не удалось прочитать JSON: " + e.message); }
+    };
+    reader.readAsText(file, "utf-8");
   }
 
   function renderEditor(){
@@ -7893,27 +8021,25 @@ html.cook-mode-active{scroll-behavior:smooth}
 
   /* ---------- widgets: Telegram channel & newsletter (placeholders) ---------- */
   var WIDGETS = {
-    telegram: { url:"", handle:"", title:"Телеграм-канал «Стол и ложка»", text:"Новые рецепты, фейлы и сезонные подборки — без воды. Выпускаю по вторникам и пятницам." },
+    vk: { url:"", handle:"", title:"ВК-канал «Стол и ложка»", text:"Новые рецепты, фейлы и сезонные подборки — без воды. Ссылку добавим, когда владелец её пришлёт." },
     newsletter: { endpoint:"", title:"Письмо с рецептами раз в неделю", text:"Один рецепт, одна история и что готовить на этой неделе. Без спама, отписка в один клик." }
   };
 
-  function tgHandleUrl(){
-    var h = (WIDGETS.telegram.handle || "").replace(/^@/, "");
-    return h ? "https://t.me/" + h : "";
+  function vkHandleUrl(){
+    var h = (WIDGETS.vk.handle || "").replace(/^@/, "");
+    return h ? "https://vk.com/" + h : "";
   }
 
-  function hasTelegramWidget(){
-    return !!(WIDGETS.telegram.handle || WIDGETS.telegram.url);
-  }
 
-  function renderTelegramWidget(){
-    var url = WIDGETS.telegram.url || tgHandleUrl();
-    return '<section class="widget-card" id="widget-telegram">' +
-      '<div class="widget-icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#ic-plane"/></svg></div>' +
-      '<div><b>' + esc(WIDGETS.telegram.title) + '</b>' +
-      '<p class="muted">' + esc(WIDGETS.telegram.text) + '</p>' +
+
+  function renderVkWidget(){
+    var url = WIDGETS.vk.url || vkHandleUrl();
+    return '<section class="widget-card" id="widget-vk">' +
+      '<div class="widget-icon" aria-hidden="true">ВК</div>' +
+      '<div><b>' + esc(WIDGETS.vk.title) + '</b>' +
+      '<p class="muted">' + esc(WIDGETS.vk.text) + '</p>' +
       (url ? '<a class="btn btn-primary" href="' + esc(url) + '" target="_blank" rel="noopener">Открыть канал</a>'
-        : '<div class="widget-cta"><a class="btn btn-primary" href="#subscribe">Подписаться позже</a><span class="widget-note">виджет подключим</span></div>') +
+        : '<div class="widget-cta"><a class="btn btn-primary" href="#subscribe">Канал скоро</a><span class="widget-note">ссылку пришлёт владелец</span></div>') +
       '</div></section>';
   }
 
@@ -7933,7 +8059,7 @@ html.cook-mode-active{scroll-behavior:smooth}
   }
 
   function renderWidgets(){
-    return '<section class="block" style="padding-top:0"><div class="widgets">' + renderTelegramWidget() + renderNewsletterWidget() + '</div></section>';
+    return '<section class="block" style="padding-top:0"><div class="widgets">' + renderVkWidget() + renderNewsletterWidget() + '</div></section>';
   }
   function renderSeason(){
     var s = currentSeason();
@@ -7950,7 +8076,7 @@ html.cook-mode-active{scroll-behavior:smooth}
       '<div class="produce" aria-label="Сезонные продукты">' + s.produce.map(function(p){ return '<span>' + esc(p) + '</span>'; }).join("") + '</div>' +
       '<p class="season-foot">Подборка сменится 1-го числа следующего месяца.</p></div>' +
       '<div class="season-list">' + list.map(function(a){
-        return '<a href="#recipe/' + esc(a.id) + '" data-route="recipe"><b>' + esc(a.title) + '</b><span class="muted">' + esc(a.summary) + '</span></a>';
+        return '<a href="#recipe/' + esc(a.id) + '" data-route="recipe" style="--mini:url(\'' + esc(mediaPath(a.image || '')) + '\')"><b>' + esc(a.title) + '</b><span class="muted">' + esc(a.summary) + '</span></a>';
       }).join("") + '</div></section></div>';
   }
 
@@ -9147,6 +9273,38 @@ html.cook-mode-active{scroll-behavior:smooth}
       }
       return;
     }
+    if (t.hasAttribute("data-admin-export")){ exportData(); return; }
+    if (t.hasAttribute("data-admin-import")){ document.getElementById("adminImportFile").click(); return; }
+    if (t.hasAttribute("data-admin-backup")){ makeBackup(); return; }
+    if (t.hasAttribute("data-admin-restore")){ restoreBackup(t.getAttribute("data-admin-restore")); return; }
+    if (t.hasAttribute("data-admin-dropbackup")){
+      if (window.confirm("Удалить эту копию?")){ safeRemove(t.getAttribute("data-admin-dropbackup")); toast("Копия удалена"); render(); }
+      return;
+    }
+    if (t.hasAttribute("data-admin-copycmds")){
+      var cmds = "python sync_embedded.py && python build.py && python check.py && python deploy.py && git add -A && git commit -m \"обновление сайта\" && git push";
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(cmds).then(function(){ toast("Команды скопированы"); })
+          .catch(function(){ toast(cmds); });
+      } else { toast(cmds); }
+      return;
+    }
+    if (t.hasAttribute("data-admin-approve")){
+      var apv = state.content.articles.filter(function(x){ return x.id === t.getAttribute("data-admin-approve"); })[0];
+      if (apv){ apv.status = "published"; apv.reviewNote = ""; saveContent(); toast("Опубликовано: " + apv.title); render(); }
+      return;
+    }
+    if (t.hasAttribute("data-admin-publish")){
+      var pb = state.content.articles.filter(function(x){ return x.id === t.getAttribute("data-admin-publish"); })[0];
+      if (pb){ pb.status = "published"; saveContent(); toast("Опубликовано: " + pb.title); render(); }
+      return;
+    }
+    if (t.hasAttribute("data-admin-reject")){
+      var rj = state.content.articles.filter(function(x){ return x.id === t.getAttribute("data-admin-reject"); })[0];
+      var why = window.prompt("Причина отклонения (увидит автор):", "Не хватает подробных шагов.");
+      if (rj && why !== null){ rj.status = "draft"; rj.reviewNote = why; saveContent(); toast("Отклонено: " + rj.title); render(); }
+      return;
+    }
     if (t.id === "themeBtn"){ toggleTheme(); return; }
   /* Шторка меню: закрытие при тапе вне панели и при скролле страницы. */
   var drawerCloseArmed = false;
@@ -9774,6 +9932,15 @@ html.cook-mode-active{scroll-behavior:smooth}
     reader.readAsText(f, "utf-8");
     ev.target.value = "";
   });
+  var impEl = document.getElementById("adminImportFile");
+  if (impEl && !impEl.dataset.bound){
+    impEl.dataset.bound = "1";
+    impEl.addEventListener("change", function(ev){
+      var f = ev.target.files && ev.target.files[0];
+      if (f) importData(f);
+      ev.target.value = "";
+    });
+  }
   document.getElementById("resetBtn").addEventListener("click", function(){
     if (!window.confirm("Сбросить все изменения, пользователей и статьи к исходным?")) return;
     safeRemove(STORE_KEY); safeRemove(USERS_KEY); safeRemove(SESSION_KEY);
@@ -9784,7 +9951,7 @@ html.cook-mode-active{scroll-behavior:smooth}
   window.addEventListener("hashchange", function(){ stopSpeaking(); stopListening(); state.form = state.form && state.form.id !== "new" ? state.form : null; render(); });
 
   /* ---------- service worker (PWA) + обновления ---------- */
-  var APP_VERSION = "stol-i-lozhka-v46";
+  var APP_VERSION = "stol-i-lozhka-v47";
 
   /* ---------- конфиг монетизации ---------- */
   /* false — слот рекламы скрыт и не занимает места; true — разметка оживает.
