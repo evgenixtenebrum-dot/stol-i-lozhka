@@ -101,7 +101,7 @@ input,select,textarea{font:inherit}
 .hero-stats span{font-size:.85rem;color:var(--muted)}
 .row-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
 
-section.container{max-width:1100px;margin:0 auto;padding:0 20px}
+.container{max-width:1100px;margin:0 auto;padding:0 20px}
 .container-narrow{max-width:720px;margin:0 auto;padding:0 20px}
 .block{max-width:1100px;margin:auto;padding:clamp(1.4rem,3.2vw,2.4rem) 20px}
 .block-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;margin-bottom:1.1rem;flex-wrap:wrap}
@@ -411,7 +411,7 @@ body{background:var(--paper-grain),var(--bg);font-size:17px}
 .fail-card .fix{color:#3f5536;font-weight:600}
 .fail-card .quote{border-left:3px solid var(--accent-soft);padding-left:.8rem;color:var(--ink-soft);font-style:italic}
 .season{border-radius:16px;overflow:hidden;background:linear-gradient(150deg,#f4e6d2,#ece4d3);border:1px solid var(--line);
-  padding:1rem 1.1rem;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:1rem;align-items:start;margin:1.1rem auto;max-width:900px;box-sizing:border-box}
+  padding:1rem 1.1rem;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:1rem;align-items:start;margin:1.1rem 0;max-width:900px;box-sizing:border-box}
 .season h2{margin:.05rem 0 .25rem;font-size:clamp(1.15rem,2.6vw,1.5rem)}
 .season p{margin:0;font-size:.9rem;color:var(--ink-soft)}
 .season .month{font-family:var(--sans);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:700}
@@ -436,7 +436,7 @@ body{background:var(--paper-grain),var(--bg);font-size:17px}
 .grandma .modern{font-size:.9rem;color:var(--ink-soft);border-top:1px dashed #e2cfb6;padding-top:.6rem;margin-top:.6rem}
 .grandma .modern b{color:var(--green)}
 html.cook-mode-active{scroll-behavior:smooth}
-.widgets{display:grid;grid-template-columns:1fr 1fr;gap:1rem;min-width:0;max-width:900px;margin:0 auto;box-sizing:border-box}
+.widgets{display:grid;grid-template-columns:1fr 1fr;gap:1rem;min-width:0;max-width:900px;margin:0;box-sizing:border-box}
 @media(max-width:900px){.widgets{grid-template-columns:1fr}}
 .widgets>*{min-width:0}
 @media(max-width:700px){.widgets{grid-template-columns:1fr}}
@@ -7904,7 +7904,7 @@ html.cook-mode-active{scroll-behavior:smooth}
     if (list.length < 3){
       pubs.forEach(function(a){ if (list.length < 3 && list.indexOf(a) === -1) list.push(a); });
     }
-    return '<section class="season" id="season">' +
+    return '<div class="container"><section class="season" id="season">' +
       '<div class="season-aside"><span class="month">Сезонное · ' + esc(s.name.toLowerCase()) + '</span>' +
       '<h2>Что готовить в ' + esc(s.gen || s.name.toLowerCase()) + '</h2>' +
       '<p>' + esc(s.note) + '</p>' +
@@ -7912,7 +7912,7 @@ html.cook-mode-active{scroll-behavior:smooth}
       '<p class="season-foot">Подборка сменится 1-го числа следующего месяца.</p></div>' +
       '<div class="season-list">' + list.map(function(a){
         return '<a href="#recipe/' + esc(a.id) + '" data-route="recipe"><b>' + esc(a.title) + '</b><span class="muted">' + esc(a.summary) + '</span></a>';
-      }).join("") + '</div></section>';
+      }).join("") + '</div></section></div>';
   }
 
   function publicPosts(kind){
@@ -9745,7 +9745,7 @@ html.cook-mode-active{scroll-behavior:smooth}
   window.addEventListener("hashchange", function(){ stopSpeaking(); stopListening(); state.form = state.form && state.form.id !== "new" ? state.form : null; render(); });
 
   /* ---------- service worker (PWA) + обновления ---------- */
-  var APP_VERSION = "stol-i-lozhka-v44";
+  var APP_VERSION = "stol-i-lozhka-v45";
 
   /* ---------- конфиг монетизации ---------- */
   /* false — слот рекламы скрыт и не занимает места; true — разметка оживает.
