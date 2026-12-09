@@ -134,7 +134,7 @@ section.block[style*="padding-top:0"]{padding-top:clamp(1.6rem,3.2vw,2.6rem)!imp
 .card-art{aspect-ratio:16/10;display:grid;place-items:center;font-family:Georgia,serif;font-size:1.9rem;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.2);position:relative}
 .card-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .recipe-cover{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius);border:1px solid var(--line);margin:.6rem 0 .2rem;display:block}
-@media(max-width:700px){.recipe-cover{aspect-ratio:4/3}}
+@media(max-width:700px){.recipe-cover{aspect-ratio:16/9}}
 .photo-credit{font-size:.72rem;color:var(--muted);margin:.2rem 0 0}
 .card-body{padding:.9rem 1rem 1.1rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
 .card h3{margin:0;font-size:1.15rem}
@@ -642,10 +642,20 @@ html.cook-mode-active{scroll-behavior:smooth}
   .nav a{padding-left:var(--sp-3)!important;padding-right:var(--sp-3)!important}
   .nav .nav-auth{display:flex!important;flex-direction:column;gap:var(--sp-1);padding:var(--sp-1) var(--sp-3) 0;border-top:1px solid var(--line);margin-top:var(--sp-1)}
   .nav .nav-auth .btn{width:100%;justify-content:center}
-  .hero{padding:var(--sp-5) var(--sp-3) var(--sp-3)}
+  .recipe-cover,.recipe-hero,.recipe-page .cover{aspect-ratio:16/9;width:100%;max-height:40vh;object-fit:cover;border-radius:10px;display:block;margin:0 0 .9rem}
+@media(max-width:700px){.recipe-cover,.recipe-hero,.recipe-page .cover{aspect-ratio:16/9!important;height:auto!important;max-height:40vh!important;object-fit:cover!important;width:100%;margin:0 0 .9rem}}
+.hero{padding:var(--sp-5) var(--sp-3) var(--sp-3)}
   section.block{padding:var(--sp-4) var(--sp-3)}
 }
 
+/* --- кнопки: текст всегда контрастен фону --- */
+.btn,.btn:visited{color:var(--ink)!important}
+.btn-primary,.btn-primary:visited,.update-bar .btn-primary{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important}
+.btn-primary:hover{background:#9e4723!important;color:#fff!important}
+.btn-ghost{background:transparent!important;border-color:transparent!important;color:var(--ink)!important;font-size:inherit!important;line-height:1}
+.btn-ghost:hover{color:var(--accent)!important;background:var(--accent-soft)!important}
+.btn-danger{color:#a33a2a!important;border-color:#d8b5ab!important}
+:root[data-theme="dark"] .btn-danger{color:#f09387!important;border-color:#6b3a32!important}
 /* ================= ТИПОГРАФИЧЕСКАЯ ШКАЛА v48 ================= */
 :root{
   --fs-h1:40px; --fs-h2:28px; --fs-h3:20px;
@@ -5691,7 +5701,7 @@ a:focus-visible{outline:3px solid #1769aa;outline-offset:3px}
     if (!text) return "";
     return '<section class="block"><div class="block-head"><div><h2>О блоге</h2>' +
       '<p>Домашняя кухня без ресторанного лоска.</p></div>' +
-      '<a class="btn" href="#about" data-route="about">Подробнее</a></div>' +
+      '<a class="btn" href="#about" data-route="about">Читать о блоге</a></div>' +
       '<p>' + esc(text.slice(0, 320)) + (text.length > 320 ? "…" : "") + '</p></section>';
   }
 
@@ -10003,7 +10013,7 @@ a:focus-visible{outline:3px solid #1769aa;outline-offset:3px}
   window.addEventListener("hashchange", function(){ stopSpeaking(); stopListening(); state.form = state.form && state.form.id !== "new" ? state.form : null; render(); });
 
   /* ---------- service worker (PWA) + обновления ---------- */
-  var APP_VERSION = "stol-i-lozhka-v48";
+  var APP_VERSION = "stol-i-lozhka-v49";
 
   /* ---------- конфиг монетизации ---------- */
   /* false — слот рекламы скрыт и не занимает места; true — разметка оживает.
