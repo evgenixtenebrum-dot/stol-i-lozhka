@@ -42,7 +42,7 @@ body{margin:0;background:var(--bg);color:var(--ink);line-height:1.55;overflow-x:
 html{overflow-x:hidden}
 img,svg,video,iframe{max-width:100%}
 pre,code{overflow-wrap:anywhere;max-width:100%}
-h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;line-height:1.15;margin:0 0 .4em}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0 0 .4em}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
 img{max-width:100%;display:block}
@@ -58,12 +58,12 @@ input,select,textarea{font:inherit}
 .nav a,.nav button{padding:.35rem .6rem;border-radius:999px;color:var(--ink);font-size:.95rem}
 .nav a:hover,.nav button:hover{background:var(--accent-soft);text-decoration:none}
 .nav a.active{background:var(--accent-soft);color:var(--accent)}
-.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:.5rem .85rem;border-radius:10px;display:inline-block}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:0 1rem;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;min-height:42px;height:42px;font-size:.95rem;line-height:1;box-sizing:border-box}
 .btn:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
 .btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn-primary:hover{background:#9e4723;color:#fff}
 .btn-ghost{background:transparent}
-.btn-sm{padding:.3rem .6rem;font-size:.85rem;border-radius:8px}
+.btn-sm{padding:0 .8rem;font-size:.9rem;border-radius:8px;min-height:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;line-height:1;box-sizing:border-box}
 .btn-danger{border-color:#d8b5ab;color:#a33a2a}
 .badge{display:inline-block;border-radius:999px;padding:.05rem .5rem;font-size:.72rem;font-weight:600;letter-spacing:.02em}
 .badge.role-admin{background:#3d2b22;color:#fff}
@@ -87,7 +87,7 @@ input,select,textarea{font:inherit}
 .user-chip .badge{margin-left:.1rem}
 
 .hero{max-width:1100px;margin:auto;padding:clamp(1.6rem,4vw,3.4rem) 20px 1.2rem;display:grid;grid-template-columns:1.3fr .9fr;gap:2rem;align-items:center}
-.hero h1{font-size:clamp(1.9rem,4.6vw,3.2rem)}
+.hero h1{font-size:clamp(1.9rem,4.6vw,3.2rem);line-height:1.12;letter-spacing:0}
 .hero p{color:var(--muted);max-width:48ch;font-size:1.05rem}
 .hero-art{aspect-ratio:4/3;border-radius:24px;background:
   radial-gradient(circle at 30% 30%,#f3c9a4,transparent 55%),
@@ -102,8 +102,10 @@ input,select,textarea{font:inherit}
 .row-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
 
 .container{max-width:1100px;margin:0 auto;padding:0 20px}
+section.block + section.block{padding-top:clamp(1.6rem,3.2vw,2.6rem)}
+section.block[style*="padding-top:0"]{padding-top:clamp(1.6rem,3.2vw,2.6rem)!important}
 .container-narrow{max-width:720px;margin:0 auto;padding:0 20px}
-.block{max-width:1100px;margin:auto;padding:clamp(1.4rem,3.2vw,2.4rem) 20px}
+.block{max-width:1100px;margin:0 auto;padding:clamp(1.6rem,3.2vw,2.6rem) 20px}
 .block-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;margin-bottom:1.1rem;flex-wrap:wrap}
 .block-head p{margin:0;color:var(--muted)}
 .toolbar{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
@@ -189,6 +191,22 @@ input,select,textarea{font:inherit}
 .toast[data-show="true"]{transform:translateX(-50%) translateY(0)}
 
 .editor-bar{position:fixed;right:1rem;bottom:1rem;z-index:60;display:flex;gap:.4rem;flex-wrap:wrap;justify-content:flex-end}
+.editor-bar{display:none!important}
+
+.widget-note{font-size:.78rem;color:var(--muted);line-height:1.3}
+.widget-cta{display:flex;flex-direction:column;align-items:flex-start;gap:.25rem}
+.admin-hint{font-size:.85rem;margin:.2rem 0 .9rem}
+.admin-hint code{background:var(--accent-soft);color:var(--accent);border-radius:4px;padding:.05rem .3rem;font-size:.82rem}
+.admin-sub{font-size:1.05rem;margin:1.4rem 0 .4rem;line-height:1.2}
+.admin-list{display:flex;flex-direction:column;gap:.35rem;margin-top:.6rem;max-height:520px;overflow:auto}
+.admin-row{display:flex;align-items:center;gap:.5rem;padding:.4rem .6rem;border:1px solid var(--line);border-radius:8px;background:var(--panel);flex-wrap:wrap}
+.admin-row-t{flex:1 1 220px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.92rem}
+.row-actions .btn{min-height:42px;height:42px}
+.btn{min-height:42px;height:auto;font-size:.95rem;padding:0 1rem}
+.btn-sm{min-height:36px;height:36px;font-size:.9rem;padding:0 .8rem}
+.portions .btn{width:32px!important;min-width:32px!important;max-width:32px!important;height:32px!important;min-height:32px!important;padding:0!important;font-size:1rem}
+
+.cabinet-tools .editor-bar{display:flex!important}
 .editor-bar .btn{box-shadow:var(--shadow)}
 .editor-panel{position:fixed;right:1rem;bottom:4.6rem;z-index:70;width:min(430px,calc(100vw - 2rem));max-height:min(72vh,600px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgba(38,21,28,.18);padding:1rem;display:none}
 .editor-panel[data-open="true"]{display:block}
@@ -388,7 +406,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;background:var(--panel)}
 }
 /* ===== stage 3: warm home typography ===== */
 body{background:var(--paper-grain),var(--bg);font-size:17px}
-.recipe-page p,.story p{font-size:1.05rem;line-height:1.7;color:var(--ink-soft)}
+.recipe-page p,.story p{font-size:1.05rem;line-height:1.6;color:var(--ink-soft)}
 .recipe-page h1{letter-spacing:-.02em}
 .recipe-page .recipe-lead{font-size:1.15rem;color:var(--ink)}
 .step-body p{font-size:1.15rem;line-height:1.6}
@@ -538,9 +556,9 @@ html.cook-mode-active{scroll-behavior:smooth}
 .ic-only:hover{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
 .ic-only[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
 /* ---------- ритм: шаги кратны 4px ---------- */
-:root{--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;--sp-8:32px;--ctl-h:38px}
-.block-head h1,.block-head h2,.block-head h3{font-size:clamp(1.15rem,2.2vw,1.4rem);letter-spacing:.06em;
-  text-transform:uppercase;font-weight:600;margin:0}
+:root{--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;--sp-8:32px;--ctl-h:42px}
+.block-head h1,.block-head h2,.block-head h3{font-size:clamp(1.15rem,2.2vw,1.4rem);line-height:1.2;
+  font-weight:600;margin:0}
 .block-head p{margin:var(--sp-1) 0 0}
 .grid{gap:var(--sp-4)}
 .card{padding:0;display:flex;flex-direction:column;gap:0}
@@ -593,7 +611,7 @@ html.cook-mode-active{scroll-behavior:smooth}
   .user-drop{left:auto;right:0;top:calc(100% + var(--sp-1));max-width:calc(100vw - 1.4rem);white-space:normal;flex-wrap:wrap;align-items:flex-start;box-sizing:border-box}
   .nav-actions{display:flex;align-items:center;gap:var(--sp-1);margin-left:auto}
   .voice-panel{max-height:60vh;overflow:auto}
-  .row-actions .btn{min-height:36px;height:auto;padding:var(--sp-1) var(--sp-3)}
+  .row-actions .btn{min-height:42px;height:auto;padding:0 var(--sp-3)}
 }
 @media (max-width:560px){
   .nav-actions .btn-sm span.lbl,.top-actions .btn-sm span.lbl{display:none}
@@ -5572,7 +5590,7 @@ html.cook-mode-active{scroll-behavior:smooth}
     }
     var pending = pendingCount();
     var badge = document.getElementById("pendingBadge");
-    badge.hidden = !(pending && u && can("moderate"));
+    badge.hidden = true;
     badge.textContent = String(pending);
     badge.title = pending ? 'Заявок на модерацию: ' + pending : '';
     Array.prototype.forEach.call(document.querySelectorAll("#mainNav [data-route]"), function(el){
@@ -7413,7 +7431,28 @@ html.cook-mode-active{scroll-behavior:smooth}
       (mine.length ? '<div class="grid">' + mine.map(function(a){ return recipeCard(a, {manage:true}); }).join("") + '</div>'
                    : '<p class="empty">Здесь появятся ваши рецепты.</p>') + '</section>' +
       renderAccountBlock(u) +
-      renderPasswordBlock(u);
+      renderPasswordBlock(u) +
+      renderAdminTools(u);
+  }
+
+  function renderAdminTools(u){
+    if (!can("moderate")) return "";
+    var drafts = state.content.articles.filter(function(a){ return a.status === "draft" || a.status === "pending"; });
+    var rows = state.content.articles.slice(0, 200).map(function(a){
+      return '<div class="admin-row"><span class="admin-row-t">' + esc(a.title) + '</span>' +
+        '<span class="badge st-' + esc(a.status) + '">' + esc(STATUS[a.status] || a.status) + '</span>' +
+        '<a class="btn btn-sm" href="#recipe/' + esc(a.id) + '" data-route="recipe">Открыть</a>' +
+        '<a class="btn btn-sm" href="#editor/' + esc(a.id) + '">Править</a></div>';
+    }).join("");
+    return '<section class="block" id="cab-tools"><div class="block-head"><div>' +
+      '<h2>Служебное</h2><p>Только для администратора. Читатели этого блока не видят.</p></div></div>' +
+      '<div class="cabinet-tools"><div class="editor-bar">' +
+      '<button class="btn" id="resetBtn" type="button">Сбросить</button>' +
+      '<button class="btn btn-primary" id="toggleEditor" type="button" aria-expanded="false" aria-controls="editorPanel">Редактировать сайт</button></div></div>' +
+      '<p class="muted admin-hint">Правки в редакторе живут в этом браузере. Чтобы опубликовать: <code>build.py</code> → <code>check.py</code> → <code>deploy.py</code> → <code>git push</code>.</p>' +
+      '<h3 class="admin-sub">Управление контентом</h3>' +
+      '<p class="muted">Черновиков и на проверке: ' + drafts.length + '. Всего статей: ' + state.content.articles.length + '.</p>' +
+      '<div class="admin-list">' + rows + '</div></section>';
   }
 
   function renderEditor(){
@@ -7874,7 +7913,7 @@ html.cook-mode-active{scroll-behavior:smooth}
       '<div><b>' + esc(WIDGETS.telegram.title) + '</b>' +
       '<p class="muted">' + esc(WIDGETS.telegram.text) + '</p>' +
       (url ? '<a class="btn btn-primary" href="' + esc(url) + '" target="_blank" rel="noopener">Открыть канал</a>'
-        : '<a class="btn btn-primary" href="#subscribe">Подписаться позже</a> <span class="muted" style="font-size:.8rem">виджет подключим</span>') +
+        : '<div class="widget-cta"><a class="btn btn-primary" href="#subscribe">Подписаться позже</a><span class="widget-note">виджет подключим</span></div>') +
       '</div></section>';
   }
 
@@ -9745,7 +9784,7 @@ html.cook-mode-active{scroll-behavior:smooth}
   window.addEventListener("hashchange", function(){ stopSpeaking(); stopListening(); state.form = state.form && state.form.id !== "new" ? state.form : null; render(); });
 
   /* ---------- service worker (PWA) + обновления ---------- */
-  var APP_VERSION = "stol-i-lozhka-v45";
+  var APP_VERSION = "stol-i-lozhka-v46";
 
   /* ---------- конфиг монетизации ---------- */
   /* false — слот рекламы скрыт и не занимает места; true — разметка оживает.
