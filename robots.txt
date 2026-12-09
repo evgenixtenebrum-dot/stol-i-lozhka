@@ -1,0 +1,15 @@
+# robots.txt — «Стол и ложка»
+# Домен и подкаталог подставлены сборкой из site_config.py.
+# Значения должны совпадать в robots.txt и sitemap.xml.
+# SITE = https://evgenixtenebrum-dot.github.io/stol-i-lozhka/
+
+User-agent: *
+Allow: /
+Disallow: /stol-i-lozhka/#cabinet
+Disallow: /stol-i-lozhka/#editor
+Disallow: /stol-i-lozhka/#moderation
+Disallow: /stol-i-lozhka/#admin
+Disallow: /stol-i-lozhka/#register
+Disallow: /stol-i-lozhka/#subscribe
+
+Sitemap: https://evgenixtenebrum-dot.github.io/stol-i-lozhka/sitemap.xml
