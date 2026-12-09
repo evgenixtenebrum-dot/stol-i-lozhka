@@ -86,7 +86,7 @@ input,select,textarea{font:inherit}
 .update-bar .btn-ghost:hover{background:rgba(255,255,255,.18);color:#fff}
 .user-chip .badge{margin-left:.1rem}
 
-.hero{max-width:1120px;margin:auto;padding:clamp(1.6rem,4vw,3.4rem) 1.1rem 1.2rem;display:grid;grid-template-columns:1.3fr .9fr;gap:2rem;align-items:center}
+.hero{max-width:1100px;margin:auto;padding:clamp(1.6rem,4vw,3.4rem) 20px 1.2rem;display:grid;grid-template-columns:1.3fr .9fr;gap:2rem;align-items:center}
 .hero h1{font-size:clamp(1.9rem,4.6vw,3.2rem)}
 .hero p{color:var(--muted);max-width:48ch;font-size:1.05rem}
 .hero-art{aspect-ratio:4/3;border-radius:24px;background:
@@ -101,7 +101,9 @@ input,select,textarea{font:inherit}
 .hero-stats span{font-size:.85rem;color:var(--muted)}
 .row-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
 
-section.block{max-width:1120px;margin:auto;padding:clamp(1.4rem,3.2vw,2.4rem) 1.1rem}
+section.container{max-width:1100px;margin:0 auto;padding:0 20px}
+.container-narrow{max-width:720px;margin:0 auto;padding:0 20px}
+.block{max-width:1100px;margin:auto;padding:clamp(1.4rem,3.2vw,2.4rem) 20px}
 .block-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;margin-bottom:1.1rem;flex-wrap:wrap}
 .block-head p{margin:0;color:var(--muted)}
 .toolbar{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
@@ -203,7 +205,7 @@ section.block{max-width:1120px;margin:auto;padding:clamp(1.4rem,3.2vw,2.4rem) 1.
 .subfield{margin:.6rem 0 0 .8rem;padding-left:.7rem;border-left:2px solid var(--line)}
 
 footer{border-top:1px solid var(--line);margin-top:2rem;background:var(--panel)}
-.foot{max-width:1120px;margin:auto;padding:1.6rem 1.1rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:var(--muted);font-size:.88rem}
+.foot{max-width:1100px;margin:auto;padding:1.6rem 20px;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:var(--muted);font-size:.88rem}
 
 .collection{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;color:inherit;box-shadow:var(--shadow)}
 .collection:hover{border-color:var(--accent);text-decoration:none}
@@ -222,6 +224,9 @@ footer{border-top:1px solid var(--line);margin-top:2rem;background:var(--panel)}
 .ref-link{color:inherit;text-decoration:underline;text-decoration-color:rgba(128,128,128,.5);text-underline-offset:2px}
 .ref-link:hover,.ref-link:focus-visible{text-decoration-color:currentColor}
 .about-earn{margin-top:2rem;border-top:1px solid var(--line);padding-top:1.2rem}
+.block > p,.block > ul,.block > ol,.block > h2,.block > h3{max-width:720px}
+.about-page p,.about-page li,.about-page h2,.about-earn p,.about-earn li,.about-earn h2{max-width:720px}
+.hero-title,.hero p{max-width:720px}
 .about-earn h2{font-size:1.2rem;margin:0 0 .6rem}
 @media print{.ad-slot{display:none!important}}
 .share-wrap{position:relative;display:inline-block}
@@ -248,7 +253,7 @@ footer{border-top:1px solid var(--line);margin-top:2rem;background:var(--panel)}
   .cal-big{font-size:1.12rem}
   .cal-small{font-size:.79rem}
 }
-.story{max-width:70ch}
+.story{max-width:720px}
 .story p{margin:.4em 0 .8em}
 .cook-grid{display:grid;grid-template-columns:340px 1fr;gap:1.6rem;align-items:start;margin-top:.6rem}
 @media(max-width:820px){.cook-grid{grid-template-columns:1fr;gap:1.2rem}}
@@ -406,7 +411,7 @@ body{background:var(--paper-grain),var(--bg);font-size:17px}
 .fail-card .fix{color:#3f5536;font-weight:600}
 .fail-card .quote{border-left:3px solid var(--accent-soft);padding-left:.8rem;color:var(--ink-soft);font-style:italic}
 .season{border-radius:16px;overflow:hidden;background:linear-gradient(150deg,#f4e6d2,#ece4d3);border:1px solid var(--line);
-  padding:1rem 1.1rem;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:1rem;align-items:start;margin:1.1rem 0}
+  padding:1rem 1.1rem;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:1rem;align-items:start;margin:1.1rem auto;max-width:900px;box-sizing:border-box}
 .season h2{margin:.05rem 0 .25rem;font-size:clamp(1.15rem,2.6vw,1.5rem)}
 .season p{margin:0;font-size:.9rem;color:var(--ink-soft)}
 .season .month{font-family:var(--sans);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:700}
@@ -431,7 +436,8 @@ body{background:var(--paper-grain),var(--bg);font-size:17px}
 .grandma .modern{font-size:.9rem;color:var(--ink-soft);border-top:1px dashed #e2cfb6;padding-top:.6rem;margin-top:.6rem}
 .grandma .modern b{color:var(--green)}
 html.cook-mode-active{scroll-behavior:smooth}
-.widgets{display:grid;grid-template-columns:1fr 1fr;gap:1rem;min-width:0}
+.widgets{display:grid;grid-template-columns:1fr 1fr;gap:1rem;min-width:0;max-width:900px;margin:0 auto;box-sizing:border-box}
+@media(max-width:900px){.widgets{grid-template-columns:1fr}}
 .widgets>*{min-width:0}
 @media(max-width:700px){.widgets{grid-template-columns:1fr}}
 .widget-card{display:flex;gap:.9rem;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1rem;min-width:0;box-sizing:border-box;overflow-wrap:anywhere}
@@ -563,6 +569,7 @@ html.cook-mode-active{scroll-behavior:smooth}
 .user-drop[hidden]{display:none}
 .user-drop .count-badge{background:var(--accent);color:#fff;border-radius:999px;padding:0 var(--sp-1);
   font-size:.75rem;font-weight:700;min-width:18px;text-align:center;line-height:18px}
+.nav .nav-auth{display:none!important}
 .nav-toggle{display:none}
 @media (max-width:820px){
   .top-in{gap:var(--sp-2);padding:var(--sp-2) var(--sp-3)}
@@ -9737,7 +9744,7 @@ html.cook-mode-active{scroll-behavior:smooth}
   window.addEventListener("hashchange", function(){ stopSpeaking(); stopListening(); state.form = state.form && state.form.id !== "new" ? state.form : null; render(); });
 
   /* ---------- service worker (PWA) + обновления ---------- */
-  var APP_VERSION = "stol-i-lozhka-v43";
+  var APP_VERSION = "stol-i-lozhka-v44";
 
   /* ---------- конфиг монетизации ---------- */
   /* false — слот рекламы скрыт и не занимает места; true — разметка оживает.
