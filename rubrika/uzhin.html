@@ -656,6 +656,91 @@ html.cook-mode-active{scroll-behavior:smooth}
 .btn-ghost:hover{color:var(--accent)!important;background:var(--accent-soft)!important}
 .btn-danger{color:#a33a2a!important;border-color:#d8b5ab!important}
 :root[data-theme="dark"] .btn-danger{color:#f09387!important;border-color:#6b3a32!important}
+
+/* ================= СТИЛЬ v51: «подушечные» карточки ================= */
+:root{
+  --card-r:22px;
+  --shadow-warm:0 10px 26px rgba(96,58,30,.10), 0 2px 6px rgba(96,58,30,.06);
+  --shadow-warm-hover:0 16px 36px rgba(96,58,30,.16), 0 3px 8px rgba(96,58,30,.08);
+  --pill-r:999px;
+}
+:root[data-theme="dark"]{
+  --shadow-warm:0 10px 26px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.30);
+  --shadow-warm-hover:0 16px 36px rgba(0,0,0,.55), 0 3px 8px rgba(0,0,0,.35);
+}
+
+/* карточки: мягкая «подушка», крупный радиус, тёплая тень */
+.card,.section-tile,.widget-card,.sim-card{
+  border-radius:var(--card-r)!important;
+  box-shadow:var(--shadow-warm)!important;
+  transition:box-shadow .18s ease, transform .18s ease, border-color .18s ease;
+}
+.card:hover,.section-tile:hover,.widget-card:hover{box-shadow:var(--shadow-warm-hover)!important;transform:translateY(-2px)}
+.card{border-color:rgba(180,150,110,.35)!important}
+
+/* кнопки — капсулы */
+.btn,.btn-sm,.chip,.badge,.tag,.pill{border-radius:var(--pill-r)!important}
+.btn-primary{box-shadow:0 6px 16px rgba(179,84,30,.25)}
+:root[data-theme="dark"] .btn-primary{box-shadow:0 6px 16px rgba(224,133,79,.28)}
+
+/* фото блюда: круглая «тарелка» */
+.card-art{
+  border-radius:var(--card-r) var(--card-r) 0 0;
+}
+.card--dish .card-art{
+  width:132px;height:132px;margin:14px auto 4px;border-radius:50%!important;
+  aspect-ratio:1/1!important;overflow:hidden;
+  box-shadow:0 8px 20px rgba(96,58,30,.22), inset 0 0 0 6px var(--panel);
+}
+.card--dish .card-art img{border-radius:50%!important}
+.card--dish .card-body{padding-top:.3rem}
+
+/* название — пунктир — время */
+.card-title-row{display:flex;align-items:baseline;gap:.5rem;width:100%}
+.card-title-row h3{flex:0 1 auto;margin:0;min-width:0}
+.card-title-row .dots{flex:1 1 auto;border-bottom:1.5px dotted var(--line);transform:translateY(-.25em);min-width:1.5rem}
+.card-title-row .card-time{flex:0 0 auto;font-size:var(--fs-small);color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* теги-чипсы с эмодзи */
+.tag{
+  display:inline-flex!important;align-items:center;gap:.3em;
+  background:var(--accent-soft)!important;color:var(--accent)!important;
+  border:1px solid transparent;padding:.25em .7em!important;
+  font-size:var(--fs-small)!important;font-weight:600;
+}
+.tag::before{content:"🍽";font-size:.95em;line-height:1}
+.tag[data-tag="Без сахара"]::before{content:"🚫"}
+.tag[data-tag="Бюджетно"]::before{content:"💰"}
+.tag[data-tag="Детское"]::before{content:"🧸"}
+.tag[data-tag="Ужин за 20 минут"]::before{content:"⏱"}
+.tag[data-tag="В аэрогриле"]::before{content:"🌀"}
+.tag[data-tag="К чаю"]::before{content:"☕"}
+.tag[data-tag="Из того, что есть"]::before{content:"🥕"}
+
+/* плашки сезона и подписок: глубже фон, крупнее заголовок, больше воздуха */
+.season{
+  padding:1.6rem 1.6rem 1.5rem!important;
+  border-radius:var(--card-r)!important;
+  background:linear-gradient(150deg,#f3e3cc,#eadfcb)!important;
+  box-shadow:var(--shadow-warm)!important;
+}
+:root[data-theme="dark"] .season{
+  background:linear-gradient(150deg,#241d18,#1d1814)!important;
+}
+.season h2{font-size:calc(var(--fs-h2) * .86)!important;line-height:1.2!important}
+.season .month{font-size:var(--fs-small)!important;letter-spacing:.09em}
+.season .season-list a{background:var(--panel)!important;border-radius:14px!important;padding:.55rem .7rem .55rem 2.9rem!important}
+.widget-card{padding:24px!important}
+.widget-card b{font-size:calc(var(--fs-h3) + 2px)!important;line-height:1.25!important}
+.widget-card p{margin:.35em 0 .8em}
+
+/* читабельность на «подушке» */
+.card-body,.season-aside,.season-list,.widget-card > div{color:var(--ink)}
+.card p,.season p,.widget-card p{color:var(--ink-soft)!important}
+:root[data-theme="dark"] .card p,
+:root[data-theme="dark"] .season p,
+:root[data-theme="dark"] .widget-card p{color:#d9cdbb!important}
+/* ===================================================================== */
 /* ================= ТИПОГРАФИЧЕСКАЯ ШКАЛА v48 ================= */
 :root{
   --fs-h1:40px; --fs-h2:28px; --fs-h3:20px;
@@ -5009,7 +5094,7 @@ a:focus-visible{outline:3px solid #1769aa;outline-offset:3px}
     "tip": ""
   }
 }</script>
-<main id="app"><section class="block"><div class="block-head"><div><h1 class="page-title">🍝 Ужин</h1><p>Ужины на будни</p></div><a class="btn" href="../recipes.html">Все рецепты</a></div><div class="grid"><article class="card"><div class="card-art" style="background:linear-gradient(150deg,#b55a3a,rgba(0,0,0,.25))" aria-hidden="true"><img src="../images/a5-cover.jpg" alt="Паста с томатами и базиликом" loading="lazy" /></div><div class="card-body"><h3>Паста с томатами и базиликом</h3><p>Паста с томатами и свежим базиликом — классика в самом простом виде. Соус готовится за время варки пасты и не требует ни специй, ни сливок.</p><div class="meta"><span class="tag">Ужин</span><span>30 мин</span><span>3 порц.</span><span class="tag" style="background:#dfe7d6;color:#3f5536">ужин за 20 минут</span><span class="tag" style="background:#dfe7d6;color:#3f5536">бюджетно</span></div><div class="card-foot"><a class="btn btn-ghost" href="../recipe/a5.html" data-route="recipe">Открыть</a></div></div></article><article class="card"><div class="card-art" style="background:linear-gradient(150deg,#9c7a4b,rgba(0,0,0,.25))" aria-hidden="true"><img src="../images/a6-cover.jpg" alt="Куриное филе в духовке" loading="lazy" /></div><div class="card-body"><h3>Куриное филе в духовке</h3><p>Куриное филе, запечённое в духовке вместе с овощами: сочное внутри, с золотистой корочкой и не требует стоять у плиты.</p><div class="meta"><span class="tag">Ужин</span><span>40 мин</span><span>4 порц.</span><span class="tag" style="background:#dfe7d6;color:#3f5536">бюджетно</span></div><div class="card-foot"><a class="btn btn-ghost" href="../recipe/a6.html" data-route="recipe">Открыть</a></div></div></article></div></section></main>
+<main id="app"><section class="block"><div class="block-head"><div><h1 class="page-title">🍝 Ужин</h1><p>Ужины на будни</p></div><a class="btn" href="../recipes.html">Все рецепты</a></div><div class="grid"><article class="card card--dish"><div class="card-art" style="background:linear-gradient(150deg,#b55a3a,rgba(0,0,0,.25))" aria-hidden="true"><img src="../images/a5-cover.jpg" alt="Паста с томатами и базиликом" loading="lazy" /></div><div class="card-body"><div class="card-title-row"><h3>Паста с томатами и базиликом</h3><span class="dots" aria-hidden="true"></span><span class="card-time">30&nbsp;мин</span></div><p>Паста с томатами и свежим базиликом — классика в самом простом виде. Соус готовится за время варки пасты и не требует ни специй, ни сливок.</p><div class="meta"><span class="tag">Ужин</span><span>30 мин</span><span>3 порц.</span><span class="tag" data-tag="fast20">ужин за 20 минут</span><span class="tag" data-tag="budget">бюджетно</span></div><div class="card-foot"><a class="btn btn-ghost" href="../recipe/a5.html" data-route="recipe">Открыть</a></div></div></article><article class="card card--dish"><div class="card-art" style="background:linear-gradient(150deg,#9c7a4b,rgba(0,0,0,.25))" aria-hidden="true"><img src="../images/a6-cover.jpg" alt="Куриное филе в духовке" loading="lazy" /></div><div class="card-body"><div class="card-title-row"><h3>Куриное филе в духовке</h3><span class="dots" aria-hidden="true"></span><span class="card-time">40&nbsp;мин</span></div><p>Куриное филе, запечённое в духовке вместе с овощами: сочное внутри, с золотистой корочкой и не требует стоять у плиты.</p><div class="meta"><span class="tag">Ужин</span><span>40 мин</span><span>4 порц.</span><span class="tag" data-tag="budget">бюджетно</span></div><div class="card-foot"><a class="btn btn-ghost" href="../recipe/a6.html" data-route="recipe">Открыть</a></div></div></article></div></section></main>
 
 
 <footer>
@@ -5730,15 +5815,20 @@ a:focus-visible{outline:3px solid #1769aa;outline-offset:3px}
     var artInner = a.image
       ? '<img src="' + esc(mediaPath(a.image)) + '" alt="' + esc(a.title) + '" loading="lazy" />'
       : esc(art);
-    return '<article class="card">' +
+    var minsJs = totalMinutes(a) || Number(a.time) || 0;
+    var chipsJs = (a.tags || []).slice(0,2).map(function(t){
+      return '<span class="tag" data-tag="' + esc(t) + '">' + esc(TAGS[t] || t) + '</span>';
+    }).join("");
+    return '<article class="card card--dish">' +
       '<a class="card-link" href="#recipe/' + esc(a.id) + '" data-route="recipe" tabindex="-1" aria-hidden="true"></a>' +
       '<div class="card-art" style="background:linear-gradient(150deg,' + esc(bg) + ',rgba(0,0,0,.25))" aria-hidden="true">' + artInner + '</div>' +
       '<div class="card-body">' +
       (a.status !== "published" ? '<div>' + controls + '</div>' : "") +
-      '<h3><a href="#recipe/' + esc(a.id) + '" data-route="recipe">' + esc(a.title) + '</a></h3>' +
+      '<div class="card-title-row"><h3><a href="#recipe/' + esc(a.id) + '" data-route="recipe">' + esc(a.title) + '</a></h3>' +
+      '<span class="dots" aria-hidden="true"></span><span class="card-time">' + minsJs + '&nbsp;мин</span></div>' +
       '<p>' + esc(a.summary) + '</p>' +
       '<div class="meta"><span class="tag">' + esc(a.section) + '</span><span>' + (totalMinutes(a) || Number(a.time) || 0) + ' мин</span><span>' + Number(a.servings) + ' порц.</span>' +
-      (a.tags || []).slice(0,2).map(function(t){ return '<span class="tag" style="background:#dfe7d6;color:#3f5536">' + esc(TAGS[t] || t) + '</span>'; }).join("") + '</div>' +
+      chipsJs + '</div>' +
       (a.authorName ? authorStamp(a) : "") +
       '<div class="card-foot">' +
       '<a class="btn btn-ghost" href="#recipe/' + esc(a.id) + '" data-route="recipe">Открыть</a>' +
@@ -10013,7 +10103,7 @@ a:focus-visible{outline:3px solid #1769aa;outline-offset:3px}
   window.addEventListener("hashchange", function(){ stopSpeaking(); stopListening(); state.form = state.form && state.form.id !== "new" ? state.form : null; render(); });
 
   /* ---------- service worker (PWA) + обновления ---------- */
-  var APP_VERSION = "stol-i-lozhka-v49";
+  var APP_VERSION = "stol-i-lozhka-v51";
 
   /* ---------- конфиг монетизации ---------- */
   /* false — слот рекламы скрыт и не занимает места; true — разметка оживает.
